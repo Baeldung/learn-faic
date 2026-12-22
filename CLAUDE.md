@@ -2,8 +2,8 @@
 
 ## Tech Stack
 
-- Java 21
-- Spring Boot 3.3.x with Maven
+- Java 27
+- Spring Boot 4.2.0 with Maven
 - H2 (in-memory, for local dev)
 - Spring Security + JWT for authentication
 - Spring Data JPA for persistence
