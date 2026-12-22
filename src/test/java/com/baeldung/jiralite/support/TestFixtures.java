@@ -1,6 +1,6 @@
 package com.baeldung.jiralite.support;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -97,9 +97,9 @@ public final class TestFixtures {
                                 .header("Authorization", "Bearer " + token))
                 .andReturn();
 
-        com.fasterxml.jackson.databind.JsonNode users =
+        tools.jackson.databind.JsonNode users =
                 objectMapper.readTree(result.getResponse().getContentAsString());
-        for (com.fasterxml.jackson.databind.JsonNode u : users) {
+        for (tools.jackson.databind.JsonNode u : users) {
             if (username.equals(u.get("username").asText())) {
                 return u.get("id").asLong();
             }
