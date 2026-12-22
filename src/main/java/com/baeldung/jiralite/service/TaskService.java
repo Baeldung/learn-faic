@@ -125,10 +125,10 @@ public class TaskService {
         TaskPriority priority, Long sprintId) {
         return Specification
             .where(hasProject(projectId))
-            .and(status != null ? hasStatus(status) : null)
-            .and(assigneeId != null ? hasAssignee(assigneeId) : null)
-            .and(priority != null ? hasPriority(priority) : null)
-            .and(sprintId != null ? hasSprint(sprintId) : null);
+            .and(status != null ? hasStatus(status) : Specification.unrestricted())
+            .and(assigneeId != null ? hasAssignee(assigneeId) : Specification.unrestricted())
+            .and(priority != null ? hasPriority(priority) : Specification.unrestricted())
+            .and(sprintId != null ? hasSprint(sprintId) : Specification.unrestricted());
     }
 
     private Specification<Task> hasProject(Long projectId) {
