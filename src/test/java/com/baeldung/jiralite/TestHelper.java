@@ -3,7 +3,7 @@ package com.baeldung.jiralite;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.util.Map;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -92,10 +92,10 @@ final class TestHelper {
             .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
             .andReturn();
 
-        com.fasterxml.jackson.databind.JsonNode users =
+        tools.jackson.databind.JsonNode users =
             objectMapper.readTree(result.getResponse().getContentAsString());
 
-        for (com.fasterxml.jackson.databind.JsonNode user : users) {
+        for (tools.jackson.databind.JsonNode user : users) {
             if (username.equals(user.get("username").asText())) {
                 return user.get("id").asLong();
             }
