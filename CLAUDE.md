@@ -10,6 +10,7 @@ For the functional spec, see `SPEC.md`.
 - H2 (in-memory, for local dev)
 - Spring Security + JWT for authentication
 - Spring Data JPA for persistence
+- ArchUnit for architecture tests (test scope only)
 
 Use only what's listed above. Don't pull in Lombok, MapStruct, or any other code-generation or extra libraries — plain Java with what comes from these starters.
 
